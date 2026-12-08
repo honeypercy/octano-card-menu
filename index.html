@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Octano — прототип</title>
+<meta name="claude:search" content="Интерактивный мобильный прототип приложения доставки Octano: карточка блюда Поке с тунцом с топпингами и экран каталога с корзиной. Нажимайте на добавки, кнопку В корзину и степперы. Светлый интерфейс с оранжевым акцентом, шрифт Montserrat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="octano-kit.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<div class="viewport" id="viewport">
+<div class="device" id="device">
+
+  <!-- ===== Экран 2: каталог (лежит под первым экраном) ===== -->
+  <section class="screen screen--2" id="screen2">
+    <div class="scroll scroll--2" id="scroll2">
+      <div class="o-nav-bar o-nav-bar--image">
+        <img class="o-nav-bar__img o-photo o-photo--nav" src="img/nav-bar.png" alt="">
+        <div class="o-nav-bar__shade"></div>
+        <button class="o-arrow-back o-nav-bar__back" type="button" aria-label="Назад"><span class="o-icon o-icon--chevron-back-16"></span></button>
+        <h1 class="o-nav-bar__title">Поке</h1>
+      </div>
+
+      <div class="list">
+        <article class="o-product-card" id="card1" data-price="550">
+          <img class="o-product-card__photo o-photo o-photo--120" src="img/poke-1.png" alt="">
+          <div class="o-product-card__body">
+            <div class="o-product-card__text">
+              <h3 class="o-product-card__title">Поке с тунцом</h3>
+              <p class="o-product-card__desc">Тунец, авокадо, рис, кунжут, ореховый соус, зеленый лук</p>
+            </div>
+            <div class="o-stepper o-stepper--secondary" id="stepper1" data-o-stepper data-value="1" data-min="0" data-max="99">
+              <button class="o-stepper__btn" type="button" data-step="-1" aria-label="Меньше"><span class="o-icon o-icon--minus-16"></span></button><span class="o-stepper__value">1</span><button class="o-stepper__btn" type="button" data-step="1" aria-label="Больше"><span class="o-icon o-icon--plus-16"></span></button>
+            </div>
+          </div>
+        </article>
+        <article class="o-product-card" data-price="590">
+          <img class="o-product-card__photo o-photo o-photo--120" src="img/poke-5.png" alt="">
+          <div class="o-product-card__body">
+            <div class="o-product-card__text">
+              <h3 class="o-product-card__title">Поке с лососем и тунцом</h3>
+              <p class="o-product-card__desc o-desc-2">Лосось, тунец, огурец, рис, кинза, булгур, устричный соус кунжут</p>
+            </div>
+            <button class="o-card-price" type="button">590&nbsp;₽</button>
+          </div>
+        </article>
+        <article class="o-product-card" data-price="620">
+          <img class="o-product-card__photo o-photo o-photo--120" src="img/poke-2.png" alt="">
+          <div class="o-product-card__body">
+            <div class="o-product-card__text">
+              <h3 class="o-product-card__title">Поке с лососем спайси</h3>
+              <p class="o-product-card__desc">Лосось в соусе спайси, рис, манго, редис, листья салата, морковь, чука, стручковая фасоль, кунжут</p>
+            </div>
+            <button class="o-card-price" type="button">620&nbsp;₽</button>
+          </div>
+        </article>
+        <article class="o-product-card" data-price="490">
+          <img class="o-product-card__photo o-photo o-photo--120" src="img/poke-3.png" alt="">
+          <div class="o-product-card__body">
+            <div class="o-product-card__text">
+              <h3 class="o-product-card__title">Поке мини</h3>
+              <p class="o-product-card__desc">Тунец, авокадо, манго, огурец, рис, кунжут</p>
+            </div>
+            <button class="o-card-price" type="button">490&nbsp;₽</button>
+          </div>
+        </article>
+        <article class="o-product-card" data-price="550">
+          <img class="o-product-card__photo o-photo o-photo--120" src="img/poke-4.png" alt="">
+          <div class="o-product-card__body">
+            <div class="o-product-card__text">
+              <h3 class="o-product-card__title">Поке с креветками</h3>
+              <p class="o-product-card__desc">Креветки, лосось, авокадо, чука, рис, кунжут, ореховый соус</p>
+            </div>
+            <button class="o-card-price" type="button">550&nbsp;₽</button>
+          </div>
+        </article>
+        <article class="o-product-card" data-price="520">
+          <img class="o-product-card__photo o-photo o-photo--120" src="img/poke-6.png" alt="">
+          <div class="o-product-card__body">
+            <div class="o-product-card__text">
+              <h3 class="o-product-card__title">Поке овощное</h3>
+              <p class="o-product-card__desc">Лосось, огурец, салат айсберг, редис, морковь, чука, имбирь, кунжут</p>
+            </div>
+            <button class="o-card-price" type="button">520&nbsp;₽</button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- закреплённые элементы экрана 2 -->
+    <div class="o-status-bar o-status-bar--light fixed fixed--top">
+      <div class="o-status-bar__side"><span class="o-status-bar__time">9:41</span></div>
+      <div class="o-status-bar__island"></div>
+      <div class="o-status-bar__side"><span class="o-status-bar__icons"></span></div>
+    </div>
+    <button class="o-basket-btn fixed fixed--basket" id="basketBtn" type="button"><span class="o-icon o-icon--basket-24"></span><span id="basketSum">550&nbsp;₽</span></button>
+    <nav class="o-tabbar fixed fixed--tabbar">
+      <span class="o-icon o-icon--menu-32 o-icon--gradient"></span>
+      <span class="o-icon o-icon--sales-32"></span>
+      <span class="o-icon o-icon--profile-32"></span>
+    </nav>
+    <div class="o-home-indicator fixed fixed--bottom"></div>
+  </section>
+
+  <!-- ===== Экран 1: блюдо (при нажатии на price button уезжает вниз) ===== -->
+  <section class="screen screen--1" id="screen1">
+    <div class="scroll scroll--1" id="scroll1">
+      <div class="hero"><img class="hero__img" src="img/poke-1-big.png" alt="Поке с тунцом"></div>
+
+      <div class="content">
+        <div class="block">
+          <h1 class="t-title">Поке с тунцом</h1>
+          <div class="t-weight">510 г</div>
+          <p class="t-desc">Свежее поке с тунцом и мягким авокадо<br>на воздушной подушке из риса,<br>в гармонии с ореховым соусом — поке,<br>влюбляющее с первого вкуса!</p>
+        </div>
+
+        <div class="block block--toppings">
+          <div class="t-lead">Добавить к блюду:</div>
+          <div class="o-hscroll-wrap">
+            <div class="o-hscroll" id="toppings">
+              <button class="o-topping" type="button" data-o-topping data-price="79" aria-pressed="false"><span class="o-topping__top"><img class="o-topping__pic o-photo o-photo--72" src="img/shrimps.png" alt=""><span class="o-topping__name">Креветки</span><span class="o-topping__weight">90 г</span></span><span class="o-topping__price">79&nbsp;₽</span><span class="o-topping__badge"><span class="o-icon o-icon--check-16"></span></span></button><button class="o-topping" type="button" data-o-topping data-price="89" aria-pressed="false"><span class="o-topping__top"><img class="o-topping__pic o-photo o-photo--72" src="img/avocado.png" alt=""><span class="o-topping__name">Авокадо</span><span class="o-topping__weight">115 г</span></span><span class="o-topping__price">89&nbsp;₽</span><span class="o-topping__badge"><span class="o-icon o-icon--check-16"></span></span></button><button class="o-topping" type="button" data-o-topping data-price="119" aria-pressed="false"><span class="o-topping__top"><img class="o-topping__pic o-photo o-photo--72" src="img/salmon.png" alt=""><span class="o-topping__name">Лосось</span><span class="o-topping__weight">100 г</span></span><span class="o-topping__price">119&nbsp;₽</span><span class="o-topping__badge"><span class="o-icon o-icon--check-16"></span></span></button><button class="o-topping" type="button" data-o-topping data-price="69" aria-pressed="false"><span class="o-topping__top"><img class="o-topping__pic o-photo o-photo--72" src="img/mango.png" alt=""><span class="o-topping__name">Манго</span><span class="o-topping__weight">120 г</span></span><span class="o-topping__price">69&nbsp;₽</span><span class="o-topping__badge"><span class="o-icon o-icon--check-16"></span></span></button>
+            </div>
+            <button class="o-arrow-right o-hscroll-arrow" type="button" data-scroll-next="#toppings" aria-label="Прокрутить вправо"><span class="o-icon o-icon--chevron-forward-10"></span></button>
+          </div>
+        </div>
+
+        <div class="block block--info">
+          <div class="o-readmore-text is-clamped" id="compound"><b>Состав: </b>рис отварной, филе тунца, авокадо, соус кунжутный, соевый соус, кунжут, зеленый лук, масло кунжутное, водоросли нори.<br><b>Содержит аллергены:</b> рыба, соя, кунжут, орехи.</div>
+          <a class="o-link" href="#" role="button" data-readmore="#compound" data-more="Читать полностью" data-less="Скрыть">Читать полностью</a>
+          <div class="info-row">
+            <div class="o-facts" id="facts">
+              <div class="o-facts__title">Пищевая ценность на 100 г</div>
+              <div class="o-facts__chips">
+                <span class="o-chip"><span class="o-chip__label">Ккал</span><span class="o-chip__value">200</span></span>
+                <span class="o-chip"><span class="o-chip__label">Белки</span><span class="o-chip__value">11 г</span></span>
+                <span class="o-chip"><span class="o-chip__label">Жиры</span><span class="o-chip__value">13 г</span></span>
+                <span class="o-chip"><span class="o-chip__label">Углеводы</span><span class="o-chip__value">22 г</span></span>
+              </div>
+            </div>
+            <span class="o-icon o-icon--information" id="infoIcon" role="button" tabindex="0" data-toggle="#facts" aria-expanded="false" aria-label="Пищевая ценность"></span>
+            <button class="o-arrow-right o-arrow-close is-gone" id="infoClose" type="button" data-toggle="#facts" aria-label="Скрыть пищевую ценность"><span class="o-icon o-icon--chevron-forward-10"></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- закреплённые элементы экрана 1 -->
+    <div class="o-status-bar fixed fixed--top">
+      <div class="o-status-bar__side"><span class="o-status-bar__time">9:41</span></div>
+      <div class="o-status-bar__island"></div>
+      <div class="o-status-bar__side"><span class="o-status-bar__icons"></span></div>
+    </div>
+    <button class="o-arrow-back fixed fixed--back" type="button" aria-label="Назад"><span class="o-icon o-icon--chevron-back-16"></span></button>
+    <div class="o-safe-area fixed fixed--safe"><button class="o-price-btn" id="priceBtn" type="button"><span>В корзину</span><span id="priceSum">550&nbsp;₽</span></button></div>
+    <div class="o-home-indicator fixed fixed--bottom"></div>
+  </section>
+
+</div>
+</div>
+<script src="octano-kit.js"></script>
+<script src="screens.js"></script>
+</body>
+</html>

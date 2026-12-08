@@ -1,0 +1,60 @@
+/* Стили ЭКРАНОВ прототипа. Компоненты из octano-kit.css не изменены:
+   здесь только раскладка экранов, закрепление элементов и анимация перехода. */
+
+*, *::before, *::after { box-sizing: border-box; }   /* компоненты кита рассчитаны на border-box */
+html, body { margin: 0; height: 100%; }
+body { background: #e4e8e9; font-family: "Montserrat", system-ui, sans-serif; overflow: hidden; }
+
+.viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+.device {
+  position: relative; flex: none; width: 393px; height: 852px; overflow: hidden;
+  border-radius: 24px; background: var(--white, #fff);
+  transform: scale(var(--fit, 1)); transform-origin: center center;
+  isolation: isolate; box-shadow: 0 8px 40px rgba(0, 0, 0, .12);
+}
+
+.screen { position: absolute; inset: 0; overflow: hidden; }
+.screen--2 { background: var(--grey-100, #f4f6f6); z-index: 1; }
+.screen--1 { background: var(--white, #fff); z-index: 2; transition: transform 300ms ease-in-out; will-change: transform; }
+.screen--1.is-leaving { transform: translateY(100%); }
+.screen--1.is-gone { visibility: hidden; }
+
+.scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.scroll::-webkit-scrollbar { display: none; }
+
+/* ---- закреплённые элементы: не двигаются при прокрутке ---- */
+.fixed { position: absolute; z-index: 5; }
+.fixed--top { left: 0; top: 0; pointer-events: none; z-index: 20; }
+.fixed--bottom { left: 0; bottom: 0; pointer-events: none; z-index: 20; }
+.fixed--back { left: 16px; top: 83px; }
+.fixed--safe { left: 0; bottom: 0; }
+.fixed--tabbar { left: 0; bottom: 0; }
+.fixed--basket { right: 32px; bottom: 106px; }
+
+/* ---- экран 1 ---- */
+.hero { position: relative; width: 393px; height: 387px; overflow: hidden; background: var(--white, #fff);
+  border-radius: 0 0 24px 24px; box-shadow: 0 0 24px rgba(0, 0, 0, .05); }
+.hero__img { display: block; width: 393px; height: 387px; }
+.content { box-sizing: border-box; padding: 8px 16px 132px; display: flex; flex-direction: column; gap: 16px; }
+.block { display: flex; flex-direction: column; }
+.block--toppings { gap: 16px; }
+.block--toppings .o-hscroll-wrap { margin: 0 -16px; }
+.t-title { margin: 0; font: 700 32px/40px "Montserrat", sans-serif; color: var(--grey-700, #1a272d); white-space: nowrap; }
+.t-weight { font: 400 16px/22px "Montserrat", sans-serif; color: var(--grey-400, #78858c); }
+.t-desc { margin: 0; font: 400 16px/22px "Montserrat", sans-serif; color: var(--grey-700, #1a272d); }
+.t-lead { font: 700 24px/28px "Montserrat", sans-serif; color: var(--grey-700, #1a272d); }
+.block--info { gap: 8px; }
+.block--info .o-readmore-text { width: 361px; }
+.info-row { display: flex; align-items: flex-start; justify-content: flex-end; gap: 8px; width: 361px; }
+.is-gone { display: none !important; }
+
+/* arrow right (close): вид как в Figma (grey/100, без тени). Меняется только на экране, не в ките */
+.o-arrow-close { background: var(--grey-100, #f4f6f6); filter: none; box-shadow: none; }
+
+/* ---- экран 2 ---- */
+.scroll--2 { padding-bottom: 181px; transition: padding-bottom 200ms ease; }
+.scroll--2.no-basket { padding-bottom: 106px; }
+.list { box-sizing: border-box; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+
+/* описание карточки в 2 строки (как в макете) */
+.o-desc-2 { --lines: 2; }
